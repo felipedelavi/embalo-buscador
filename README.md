@@ -34,3 +34,9 @@ Na primeira vez ele baixa um navegador próprio (uns 150 MB).
 ## Uso responsável
 
 Coletar dados do Google Maps automaticamente vai contra os termos de uso do Google. Volume alto de buscas pode gerar bloqueio. Pra abordar os contatos, vale a LGPD: se identificar, dizer onde achou o contato e tirar da lista quem pedir.
+
+## Extensão pro app do Claude
+
+A pasta `extensao/` tem a extensão "Embalo: busca no mapa": um servidor MCP local que o app do Claude (Mac e Windows) instala com dois cliques. Ela baixa o programa pronto desta página de versões, confere a integridade, roda a busca e envia o resultado pro painel do Embalo.
+
+Pra gerar o arquivo: `npx @anthropic-ai/mcpb pack extensao embalo-busca-no-mapa.mcpb`.
