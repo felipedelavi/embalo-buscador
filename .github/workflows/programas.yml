@@ -1,0 +1,35 @@
+name: Gerar programas prontos
+
+# Compila o buscador pros três sistemas. Roda à mão ou quando sai uma etiqueta v*.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  programas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Compilar
+        run: |
+          make cross-compile
+          make release-checksums
+          ls -la bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: embalo-buscador
+          path: bin/
+          compression-level: 0
+          if-no-files-found: error
+      - name: Publicar na etiqueta
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" bin/* --title "$GITHUB_REF_NAME" --notes "Programas prontos do buscador do Embalo."
