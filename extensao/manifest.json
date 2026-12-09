@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "embalo-buscador",
   "display_name": "Embalo: busca no mapa",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Busca empresas de qualquer tipo no Google Maps, ao vivo, e manda a lista pro painel do Embalo.",
   "long_description": "Com esta extensão o Claude busca empresas no mapa pelo seu computador (imobiliárias em Jurerê, clínicas no Centro, qualquer nicho) e envia o resultado pro seu painel do Embalo.\n\nNa primeira busca ela baixa o buscador do Embalo e um navegador próprio (uns 200 MB no total) para a pasta `.embalo` do seu usuário. Ela não lê seus arquivos e só envia o resultado da busca para o Embalo.",
   "author": { "name": "Embalo" },
